@@ -2,10 +2,14 @@ import { useState } from "react";
 
 const App = () => {
   const [persons, setPersons] = useState([
-    { name: "Arto Hellas", phone: "07123456789" },
+    { name: "Arto Hellas", phone: "040-123456", id: 1 },
+    { name: "Ada Lovelace", phone: "39-44-5323523", id: 2 },
+    { name: "Dan Abramov", phone: "12-43-234345", id: 3 },
+    { name: "Mary Poppendieck", phone: "39-23-6423122", id: 4 },
   ]);
   const [newName, setNewName] = useState("");
   const [newPhone, setNewPhone] = useState("");
+  const [searchFilter, setSearchFilter] = useState("");
 
   const handleNameChange = (event) => {
     setNewName(event.target.value);
@@ -13,6 +17,10 @@ const App = () => {
 
   const handlePhoneChange = (event) => {
     setNewPhone(event.target.value);
+  };
+
+  const handleSearchFilter = (event) => {
+    setSearchFilter(event.target.value);
   };
 
   const handleNameSubmit = (event) => {
@@ -27,15 +35,25 @@ const App = () => {
       const newPerson = {
         name: newName,
         phone: newPhone,
+        id: persons.length + 1,
       };
       setPersons(persons.concat(newPerson));
       setNewName("");
+      setNewPhone("");
     }
   };
 
   return (
     <div>
       <h2>Phonebook</h2>
+      <label htmlFor="search">Search: </label>
+      <input
+        value={searchFilter}
+        id="search"
+        type="text"
+        onChange={handleSearchFilter}
+      />
+      <h2>Add New</h2>
       <form onSubmit={handleNameSubmit}>
         <div>
           <label htmlFor="name">name: </label>
@@ -61,11 +79,15 @@ const App = () => {
       <h2>Numbers</h2>
       <div>debug: {newName}</div>
       <ul>
-        {persons.map((person) => (
-          <li key={person.name}>
-            {person.name} {person.phone}
-          </li>
-        ))}
+        {persons
+          .filter((person) =>
+            person.name.toLowerCase().includes(searchFilter.toLowerCase()),
+          )
+          .map((person) => (
+            <li key={person.id}>
+              {person.name} {person.phone}
+            </li>
+          ))}
       </ul>
     </div>
   );
