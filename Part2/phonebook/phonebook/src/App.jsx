@@ -1,11 +1,18 @@
 import { useState } from "react";
 
 const App = () => {
-  const [persons, setPersons] = useState([{ name: "Arto Hellas" }]);
+  const [persons, setPersons] = useState([
+    { name: "Arto Hellas", phone: "07123456789" },
+  ]);
   const [newName, setNewName] = useState("");
+  const [newPhone, setNewPhone] = useState("");
 
   const handleNameChange = (event) => {
     setNewName(event.target.value);
+  };
+
+  const handlePhoneChange = (event) => {
+    setNewPhone(event.target.value);
   };
 
   const handleNameSubmit = (event) => {
@@ -19,6 +26,7 @@ const App = () => {
     } else {
       const newPerson = {
         name: newName,
+        phone: newPhone,
       };
       setPersons(persons.concat(newPerson));
       setNewName("");
@@ -37,6 +45,14 @@ const App = () => {
             type="text"
             onChange={handleNameChange}
           />
+          <br />
+          <label htmlFor="phone">phone: </label>
+          <input
+            value={newPhone}
+            id="phone"
+            type="text"
+            onChange={handlePhoneChange}
+          />
         </div>
         <div>
           <button type="submit">add</button>
@@ -46,7 +62,9 @@ const App = () => {
       <div>debug: {newName}</div>
       <ul>
         {persons.map((person) => (
-          <li key={person.name}>{person.name}</li>
+          <li key={person.name}>
+            {person.name} {person.phone}
+          </li>
         ))}
       </ul>
     </div>
