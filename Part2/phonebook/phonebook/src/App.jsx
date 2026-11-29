@@ -10,12 +10,19 @@ const App = () => {
 
   const handleNameSubmit = (event) => {
     event.preventDefault();
-    console.log(event);
-    const newPerson = {
-      name: newName,
-    };
-    setPersons(persons.concat(newPerson));
-    setNewName("");
+    if (
+      persons.some(
+        (person) => person.name.toLowerCase() === newName.toLowerCase(),
+      )
+    ) {
+      alert(`${newName} is already in the phonebook`);
+    } else {
+      const newPerson = {
+        name: newName,
+      };
+      setPersons(persons.concat(newPerson));
+      setNewName("");
+    }
   };
 
   return (
