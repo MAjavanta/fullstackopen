@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ContactList from "./components/ContactList";
 
 const App = () => {
   const [persons, setPersons] = useState([
@@ -77,18 +78,7 @@ const App = () => {
         </div>
       </form>
       <h2>Numbers</h2>
-      <div>debug: {newName}</div>
-      <ul>
-        {persons
-          .filter((person) =>
-            person.name.toLowerCase().includes(searchFilter.toLowerCase()),
-          )
-          .map((person) => (
-            <li key={person.id}>
-              {person.name} {person.phone}
-            </li>
-          ))}
-      </ul>
+      <ContactList persons={persons} searchFilter={searchFilter} />
     </div>
   );
 };
