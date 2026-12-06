@@ -1,16 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import personService from "./services/persons";
 import ContactList from "./components/ContactList";
 
 const App = () => {
-  const [persons, setPersons] = useState([
-    { name: "Arto Hellas", phone: "040-123456", id: 1 },
-    { name: "Ada Lovelace", phone: "39-44-5323523", id: 2 },
-    { name: "Dan Abramov", phone: "12-43-234345", id: 3 },
-    { name: "Mary Poppendieck", phone: "39-23-6423122", id: 4 },
-  ]);
+  const [persons, setPersons] = useState([]);
   const [newName, setNewName] = useState("");
   const [newPhone, setNewPhone] = useState("");
   const [searchFilter, setSearchFilter] = useState("");
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const data = await personService.getAll();
+        setPersons(data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    load();
+  }, []);
 
   const handleNameChange = (event) => {
     setNewName(event.target.value);
@@ -24,7 +32,7 @@ const App = () => {
     setSearchFilter(event.target.value);
   };
 
-  const handleNameSubmit = (event) => {
+  const handleFormSubmit = async (event) => {
     event.preventDefault();
     if (
       persons.some(
@@ -36,9 +44,9 @@ const App = () => {
       const newPerson = {
         name: newName,
         phone: newPhone,
-        id: persons.length + 1,
       };
-      setPersons(persons.concat(newPerson));
+      const data = await personService.create(newPerson);
+      setPersons(persons.concat(data));
       setNewName("");
       setNewPhone("");
     }
@@ -55,7 +63,7 @@ const App = () => {
         onChange={handleSearchFilter}
       />
       <h2>Add New</h2>
-      <form onSubmit={handleNameSubmit}>
+      <form onSubmit={handleFormSubmit}>
         <div>
           <label htmlFor="name">name: </label>
           <input
